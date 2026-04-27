@@ -1,0 +1,21 @@
+body {
+  background-color: #f8f9fa;
+}
+
+.task-card {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.task-card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1) !important;
+}
+
+.task-card.completed {
+  background-color: #f0fff4;
+  border-left: 4px solid #198754;
+}
+
+.task-title {
+  font-size: 1rem;
+}
