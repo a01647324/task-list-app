@@ -15,7 +15,7 @@ async function loadTasks() {
 function renderTasks() {
   const list = document.getElementById('taskList');
   const empty = document.getElementById('emptyState');
-  const count = document.getElementById('taskCount');
+  const stats = document.getElementById('navStats');
 
   const filtered = allTasks.filter(t => {
     if (currentFilter === 'pending')   return !t.completed;
@@ -25,7 +25,7 @@ function renderTasks() {
 
   const pending   = allTasks.filter(t => !t.completed).length;
   const completed = allTasks.filter(t =>  t.completed).length;
-  count.textContent = `${allTasks.length} tareas · ${pending} pendientes · ${completed} completadas`;
+  stats.textContent = `${allTasks.length} tareas · ${pending} pendientes`;
 
   if (filtered.length === 0) {
     list.innerHTML = '';
@@ -35,30 +35,30 @@ function renderTasks() {
 
   empty.classList.add('d-none');
   list.innerHTML = filtered.map(task => `
-    <div class="card mb-2 shadow-sm task-card ${task.completed ? 'completed' : ''}">
-      <div class="card-body d-flex align-items-center gap-3 py-2">
-        <input type="checkbox" class="form-check-input mt-0 flex-shrink-0"
-          ${task.completed ? 'checked' : ''}
-          onchange="toggleTask(${task.id})"
-          style="width:1.2em;height:1.2em;cursor:pointer" />
-        <div class="flex-grow-1">
-          <span class="task-title ${task.completed ? 'text-decoration-line-through text-muted' : ''}">
-            ${escapeHtml(task.title)}
-          </span>
-          <small class="d-block text-muted" style="font-size:0.75rem">
-            ${new Date(task.created_at).toLocaleDateString('es-MX', {
-              day: '2-digit', month: 'short', year: 'numeric',
-              hour: '2-digit', minute: '2-digit'
-            })}
-          </small>
-        </div>
-        ${task.completed
-          ? '<span class="badge bg-success">Completada</span>'
-          : '<span class="badge bg-warning text-dark">Pendiente</span>'}
-        <button class="btn btn-sm btn-outline-danger" onclick="deleteTask(${task.id})" title="Eliminar">
-          <i class="bi bi-trash3"></i>
-        </button>
+    <div class="task-card ${task.completed ? 'completed' : ''}">
+      <input
+        type="checkbox"
+        class="task-checkbox"
+        ${task.completed ? 'checked' : ''}
+        onchange="toggleTask(${task.id})"
+      />
+      <div class="task-body">
+        <span class="task-title ${task.completed ? 'done' : ''}">
+          ${escapeHtml(task.title)}
+        </span>
+        <span class="task-date">
+          ${new Date(task.created_at).toLocaleDateString('es-MX', {
+            day: '2-digit', month: 'short', year: 'numeric',
+            hour: '2-digit', minute: '2-digit'
+          })}
+        </span>
       </div>
+      <span class="task-badge ${task.completed ? 'badge-done' : 'badge-pending'}">
+        ${task.completed ? 'Completada' : 'Pendiente'}
+      </span>
+      <button class="btn-delete" onclick="deleteTask(${task.id})" title="Eliminar">
+        <i class="bi bi-trash3"></i>
+      </button>
     </div>
   `).join('');
 }
@@ -78,7 +78,7 @@ async function addTask() {
     allTasks.unshift(task);
     input.value = '';
     renderTasks();
-    showToast('Tarea agregada ✓', 'success');
+    showToast('Tarea agregada', 'success');
   } catch {
     showToast('Error al agregar tarea', 'danger');
   }
@@ -110,7 +110,7 @@ async function deleteTask(id) {
 function showToast(msg, type = 'success') {
   const toastEl = document.getElementById('toast');
   const toastMsg = document.getElementById('toastMsg');
-  toastEl.className = `toast align-items-center text-white border-0 bg-${type}`;
+  toastEl.className = `toast align-items-center border-0 text-white bg-${type}`;
   toastMsg.textContent = msg;
   bootstrap.Toast.getOrCreateInstance(toastEl, { delay: 2500 }).show();
 }

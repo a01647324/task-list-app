@@ -3,57 +3,60 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Task List App</title>
+  <title>Task List</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 
-  <nav class="navbar navbar-dark bg-primary">
+  <nav class="navbar">
     <div class="container">
-      <span class="navbar-brand fw-bold fs-4">
-        <i class="bi bi-check2-square me-2"></i>Task List
-      </span>
+      <div class="navbar-brand">
+        <div class="brand-icon"><i class="bi bi-check2"></i></div>
+        <span>TaskList</span>
+      </div>
+      <div class="navbar-stats" id="navStats">0 tareas</div>
     </div>
   </nav>
 
-  <div class="container py-4">
+  <div class="container main-container">
 
-    <div class="card mb-4 shadow-sm">
-      <div class="card-body">
-        <h5 class="card-title mb-3">Nueva Tarea</h5>
-        <div class="input-group">
-          <input type="text" id="taskInput" class="form-control"
-            placeholder="¿Qué necesitas hacer?" maxlength="255" />
-          <button class="btn btn-primary" id="addTaskBtn">
-            <i class="bi bi-plus-lg me-1"></i>Agregar
-          </button>
-        </div>
+    <div class="add-card">
+      <div class="add-card-inner">
+        <input type="text" id="taskInput" class="task-input" placeholder="Añade una nueva tarea..." maxlength="255" />
+        <button class="btn-add" id="addTaskBtn">
+          <i class="bi bi-plus-lg"></i>
+          <span>Agregar</span>
+        </button>
       </div>
     </div>
 
-    <div class="d-flex gap-2 mb-3">
-      <button class="btn btn-sm btn-outline-secondary active" data-filter="all">Todas</button>
-      <button class="btn btn-sm btn-outline-secondary" data-filter="pending">Pendientes</button>
-      <button class="btn btn-sm btn-outline-secondary" data-filter="completed">Completadas</button>
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="all">Todas</button>
+      <button class="filter-btn" data-filter="pending">
+        <span class="dot dot-pending"></span>Pendientes
+      </button>
+      <button class="filter-btn" data-filter="completed">
+        <span class="dot dot-done"></span>Completadas
+      </button>
     </div>
 
-    <p class="text-muted small mb-2" id="taskCount"></p>
-    <div id="taskList"></div>
+    <div id="taskList" class="task-list"></div>
 
-    <div id="emptyState" class="text-center py-5 d-none">
-      <i class="bi bi-clipboard-check display-4 text-muted"></i>
-      <p class="text-muted mt-2">No hay tareas aquí</p>
+    <div id="emptyState" class="empty-state d-none">
+      <div class="empty-icon"><i class="bi bi-inbox"></i></div>
+      <p>No hay tareas aquí</p>
     </div>
 
   </div>
 
   <div class="toast-container position-fixed bottom-0 end-0 p-3">
-    <div id="toast" class="toast align-items-center text-white border-0" role="alert">
+    <div id="toast" class="toast align-items-center border-0" role="alert">
       <div class="d-flex">
         <div class="toast-body" id="toastMsg"></div>
-        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+        <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast"></button>
       </div>
     </div>
   </div>
